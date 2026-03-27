@@ -2,9 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import './PredictionInput.css';
 
-const PredictionInput = ({ inputYear, inputMonth, onYearChange, onMonthChange }) => {
+const PredictionInput = ({ inputYear, inputMonth, inputHouse, onYearChange, onMonthChange, onHouseChange }) => {
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 11 }, (_, i) => currentYear + i - 5); // 5 years back to 5 years forward
+  const years = Array.from({ length: 2070 - currentYear + 1 }, (_, i) => currentYear + i);
+  const houses = Array.from({ length: 20 }, (_, i) => i + 1);
   const months = [
     { value: 1, name: 'January' },
     { value: 2, name: 'February' },
@@ -33,6 +34,22 @@ const PredictionInput = ({ inputYear, inputMonth, onYearChange, onMonthChange })
       <p className="input-subtitle">Select the year and month for future consumption prediction</p>
       
       <div className="input-grid">
+        <div className="input-group">
+          <label>
+            <span className="label-icon">🏠</span>
+            House (1-20)
+          </label>
+          <select
+            value={inputHouse}
+            onChange={(e) => onHouseChange(parseInt(e.target.value))}
+            className="form-select"
+          >
+            {houses.map(house => (
+              <option key={house} value={house}>{house}</option>
+            ))}
+          </select>
+        </div>
+
         <div className="input-group">
           <label>
             <span className="label-icon">📆</span>
@@ -64,6 +81,7 @@ const PredictionInput = ({ inputYear, inputMonth, onYearChange, onMonthChange })
             ))}
           </select>
         </div>
+
       </div>
     </motion.div>
   );

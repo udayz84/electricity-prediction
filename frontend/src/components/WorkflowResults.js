@@ -158,7 +158,11 @@ const WorkflowResults = ({ data }) => {
       )}
 
       {data.modelInfo && (
-        <BackendInfo modelInfo={data.modelInfo} />
+        <BackendInfo
+          modelInfo={data.modelInfo}
+          houseId={data.selectedHouseId}
+          houseAppliances={data.selectedAppliances}
+        />
       )}
     </motion.div>
   );

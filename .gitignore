@@ -31,7 +31,6 @@ model/*.pkl
 model/*.csv
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -39,8 +38,6 @@ model/*.csv
 .DS_Store
 
 # Environment variables
-.env
-.env.local
 .env.*.local
 
 # Logs
@@ -72,3 +69,4 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+config.bat

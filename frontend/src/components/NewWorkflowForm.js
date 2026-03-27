@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import ApplianceChecklist from './ApplianceChecklist';
 import TimeRangeSelector from './TimeRangeSelector';
 import PredictionInput from './PredictionInput';
+import { getHouseAppliances } from '../constants/houseAppliances';
 import './NewWorkflowForm.css';
 
 const NewWorkflowForm = ({ onAnalyze, loading }) => {
@@ -10,16 +11,13 @@ const NewWorkflowForm = ({ onAnalyze, loading }) => {
   const [selectedRange, setSelectedRange] = useState(null);
   const [inputYear, setInputYear] = useState(new Date().getFullYear() + 1);
   const [inputMonth, setInputMonth] = useState(new Date().getMonth() + 1);
+  const [inputHouse, setInputHouse] = useState(1);
 
-  const handleToggleAppliance = (applianceName) => {
-    setSelectedAppliances(prev => {
-      if (prev.includes(applianceName)) {
-        return prev.filter(a => a !== applianceName);
-      } else {
-        return [...prev, applianceName];
-      }
-    });
-  };
+  const houseAppliances = useMemo(() => getHouseAppliances(inputHouse), [inputHouse]);
+
+  useEffect(() => {
+    setSelectedAppliances(houseAppliances);
+  }, [houseAppliances]);
 
   const handleAnalyze = () => {
     if (selectedAppliances.length === 0) {
@@ -36,13 +34,14 @@ const NewWorkflowForm = ({ onAnalyze, loading }) => {
       appliances: selectedAppliances,
       range: selectedRange, // 'month' or 'year'
       predictionYear: inputYear,
-      predictionMonth: inputMonth
+      predictionMonth: inputMonth,
+      houseId: inputHouse
     };
 
     onAnalyze(requestData);
   };
 
-  const canAnalyze = selectedAppliances.length > 0 && selectedRange !== null;
+  const canAnalyze = selectedRange !== null;
 
   return (
     <motion.div
@@ -51,8 +50,8 @@ const NewWorkflowForm = ({ onAnalyze, loading }) => {
       className="new-workflow-form"
     >
       <ApplianceChecklist
+        appliances={houseAppliances}
         selectedAppliances={selectedAppliances}
-        onToggleAppliance={handleToggleAppliance}
       />
 
       <TimeRangeSelector
@@ -63,8 +62,10 @@ const NewWorkflowForm = ({ onAnalyze, loading }) => {
       <PredictionInput
         inputYear={inputYear}
         inputMonth={inputMonth}
+        inputHouse={inputHouse}
         onYearChange={setInputYear}
         onMonthChange={setInputMonth}
+        onHouseChange={setInputHouse}
       />
 
       <motion.button

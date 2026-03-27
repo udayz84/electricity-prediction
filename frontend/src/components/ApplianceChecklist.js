@@ -1,31 +1,32 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import './ApplianceChecklist.css';
+import { getAllAppliances } from '../constants/houseAppliances';
 
-const ApplianceChecklist = ({ appliances, selectedAppliances, onToggleAppliance }) => {
-  // Expanded appliance list with icons (20 appliances - removed 10 less-used ones)
-  const applianceList = [
-    { name: 'AC', icon: '❄️', key: 'ac' },
-    { name: 'Fridge', icon: '🧊', key: 'fridge' },
-    { name: 'Lights', icon: '💡', key: 'lights' },
-    { name: 'Fan', icon: '🌀', key: 'fans' },
-    { name: 'Washing Machine', icon: '🧺', key: 'washing_machine' },
-    { name: 'TV', icon: '📺', key: 'tv' },
-    { name: 'Microwave', icon: '🍽️', key: 'microwave' },
-    { name: 'Oven', icon: '🔥', key: 'oven' },
-    { name: 'Dishwasher', icon: '🍽️', key: 'dishwasher' },
-    { name: 'Water Heater', icon: '🚿', key: 'water_heater' },
-    { name: 'Dryer', icon: '🌪️', key: 'dryer' },
-    { name: 'Computer', icon: '💻', key: 'computer' },
-    { name: 'Motor', icon: '⚙️', key: 'motor' },
-    { name: 'Sound System', icon: '🔊', key: 'sound_system' },
-    { name: 'Electric Stove', icon: '🍳', key: 'stove' },
-    { name: 'Refrigerator', icon: '🧊', key: 'refrigerator' },
-    { name: 'Freezer', icon: '🧊', key: 'freezer' },
-    { name: 'Air Purifier', icon: '🌬️', key: 'air_purifier' },
-    { name: 'Humidifier', icon: '💧', key: 'humidifier' },
-    { name: 'Dehumidifier', icon: '🌡️', key: 'dehumidifier' }
-  ];
+const APPLIANCE_ICONS = {
+  AC: '❄️',
+  Lights: '💡',
+  Fan: '🌀',
+  'Washing Machine': '🧺',
+  Microwave: '🍽️',
+  Oven: '🔥',
+  Dishwasher: '🍽️',
+  Dryer: '🌪️',
+  Motor: '⚙️',
+  'Electric Stove': '🍳',
+  Refrigerator: '🧊',
+  TV: '📺',
+  'Water Heater': '🚿',
+  'Air Purifier': '🌬️',
+  Humidifier: '💧',
+  Dehumidifier: '🌡️'
+};
+
+const ApplianceChecklist = ({ appliances = getAllAppliances(), selectedAppliances }) => {
+  const applianceList = appliances.map((name) => ({
+    name,
+    icon: APPLIANCE_ICONS[name] || '⚡'
+  }));
 
   return (
     <motion.div
@@ -35,9 +36,9 @@ const ApplianceChecklist = ({ appliances, selectedAppliances, onToggleAppliance 
     >
       <h3 className="checklist-title">
         <span className="title-icon">📋</span>
-        Select Appliances
+        House Appliances
       </h3>
-      <p className="checklist-subtitle">Choose one or more appliances to analyze</p>
+      <p className="checklist-subtitle">Static appliances for the selected house</p>
       
       <div className="checklist-grid">
         {applianceList.map((appliance) => {
@@ -53,7 +54,7 @@ const ApplianceChecklist = ({ appliances, selectedAppliances, onToggleAppliance 
               <input
                 type="checkbox"
                 checked={isSelected}
-                onChange={() => onToggleAppliance(appliance.name)}
+                readOnly
               />
               <span className="checkbox-icon">{appliance.icon}</span>
               <span className="checkbox-label">{appliance.name}</span>

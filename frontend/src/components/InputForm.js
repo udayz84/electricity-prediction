@@ -143,7 +143,7 @@ const InputForm = ({ onPredict, loading }) => {
             value={formData.year}
             onChange={handleChange}
             min="2020"
-            max="2030"
+            max="2070"
             className="form-input"
           />
         </div>

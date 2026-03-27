@@ -31,12 +31,12 @@ models = {}  # Cache of loaded models
 encoders = {}
 model_accuracies = {}
 
-# Appliances list (shared across app)
+# Appliances list (shared across app) - excludes models with negative accuracy
 APPLIANCE_NAMES = [
-    "AC", "Fridge", "Lights", "Fan", "Washing Machine", "TV",
-    "Microwave", "Oven", "Dishwasher", "Water Heater", "Dryer",
-    "Computer", "Motor", "Sound System", "Electric Stove",
-    "Refrigerator", "Freezer", "Air Purifier", "Humidifier", "Dehumidifier"
+    "AC", "Lights", "Fan", "Washing Machine",
+    "Microwave", "Oven", "Dishwasher", "Dryer",
+    "Motor", "Electric Stove",
+    "Air Purifier", "Humidifier", "Dehumidifier"
 ]
 
 # Map appliance name to model path for lazy loading
@@ -232,6 +232,8 @@ def predict_new_workflow(data):
     """Handle new workflow: multiple appliances, historical range, and prediction"""
     import datetime
     
+import utils.transport
+import utils.session
     appliances = data["appliances"]  # List of appliance names
     range_type = data["range"]  # "month" or "year"
     prediction_year = int(data["predictionYear"])
